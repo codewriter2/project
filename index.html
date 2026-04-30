@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="우리 반 학급 홈페이지 - 소식과 추억을 공유하는 공간">
+    <title>🏫 우리 반 학급 홈페이지</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header id="main-header">
+        <div class="header-bg-animation"></div>
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo-icon">🏫</div>
+                <div class="header-text">
+                    <h1>우리 반 학급 홈페이지</h1>
+                    <p class="header-subtitle">소식과 추억을 함께 나눠요</p>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <button id="btn-home" class="nav-btn active" data-page="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">홈</span>
+                </button>
+                <button id="btn-board" class="nav-btn" data-page="board">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">게시판</span>
+                </button>
+                <button id="btn-gallery" class="nav-btn" data-page="gallery">
+                    <span class="nav-icon">📸</span>
+                    <span class="nav-text">사진첩</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main id="main-content">
+        <!-- 홈 페이지 -->
+        <section id="page-home" class="page active">
+            <div class="home-hero">
+                <div class="hero-card glass-card">
+                    <div class="hero-emoji">✨</div>
+                    <h2>환영합니다!</h2>
+                    <p>우리 반의 소식을 확인하고, 추억을 공유하세요.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="stat-posts">0</span>
+                            <span class="stat-label">게시글</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="stat-photos">0</span>
+                            <span class="stat-label">사진</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="stat-today">0</span>
+                            <span class="stat-label">오늘 작성</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="home-recent">
+                <h3 class="section-title">
+                    <span class="section-icon">🔥</span>
+                    최근 게시글
+                </h3>
+                <div id="recent-posts" class="recent-posts-grid">
+                    <!-- 동적으로 채워짐 -->
+                </div>
+                <div id="no-recent-posts" class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <p>아직 게시글이 없습니다.</p>
+                    <button class="btn-primary" onclick="navigateTo('board')">첫 글 작성하기</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 게시판 페이지 -->
+        <section id="page-board" class="page">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <span class="page-icon">📋</span>
+                    게시판
+                </h2>
+                <button id="btn-write-post" class="btn-primary btn-glow" onclick="openPostModal()">
+                    <span>✏️</span> 글쓰기
+                </button>
+            </div>
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="게시글 검색..." oninput="filterPosts()">
+                    <button id="btn-clear-search" class="btn-clear-search" onclick="clearSearch()" style="display:none;">✕</button>
+                </div>
+            </div>
+            <div id="posts-list" class="posts-list">
+                <!-- 동적으로 채워짐 -->
+            </div>
+            <div id="no-posts" class="empty-state" style="display:none;">
+                <div class="empty-icon">📭</div>
+                <p>게시글이 없습니다.</p>
+                <p class="empty-sub">새 글을 작성해보세요!</p>
+            </div>
+        </section>
+
+        <!-- 사진첩 페이지 -->
+        <section id="page-gallery" class="page">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <span class="page-icon">📸</span>
+                    사진첩
+                </h2>
+                <button id="btn-upload-photo" class="btn-primary btn-glow" onclick="openPhotoModal()">
+                    <span>📷</span> 사진 올리기
+                </button>
+            </div>
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- 동적으로 채워짐 -->
+            </div>
+            <div id="no-photos" class="empty-state" style="display:none;">
+                <div class="empty-icon">🖼️</div>
+                <p>아직 사진이 없습니다.</p>
+                <p class="empty-sub">추억을 공유해보세요!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 글쓰기 모달 -->
+    <div id="post-modal" class="modal-overlay" onclick="closeModalOnOverlay(event, 'post-modal')">
+        <div class="modal glass-card">
+            <div class="modal-header">
+                <h3 id="post-modal-title">✏️ 새 글 작성</h3>
+                <button class="modal-close" onclick="closePostModal()">✕</button>
+            </div>
+            <form id="post-form" onsubmit="handlePostSubmit(event)">
+                <div class="form-group">
+                    <label for="post-author">작성자</label>
+                    <input type="text" id="post-author" placeholder="이름을 입력하세요" required maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label for="post-title">제목</label>
+                    <input type="text" id="post-title" placeholder="제목을 입력하세요" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="post-content">내용</label>
+                    <textarea id="post-content" placeholder="내용을 입력하세요" required rows="6"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="post-images">사진 첨부 (선택)</label>
+                    <div class="file-upload-area" id="post-file-area">
+                        <input type="file" id="post-images" accept="image/*" multiple onchange="handlePostImagePreview(event)" style="display:none;">
+                        <div class="file-upload-placeholder" onclick="document.getElementById('post-images').click()">
+                            <span class="upload-icon">📎</span>
+                            <span>클릭하여 사진 선택</span>
+                            <span class="upload-hint">JPG, PNG, GIF (최대 5장)</span>
+                        </div>
+                        <div id="post-image-preview" class="image-preview-list"></div>
+                    </div>
+                </div>
+                <input type="hidden" id="post-edit-id" value="">
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closePostModal()">취소</button>
+                    <button type="submit" class="btn-primary" id="post-submit-btn">작성하기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 사진 업로드 모달 -->
+    <div id="photo-modal" class="modal-overlay" onclick="closeModalOnOverlay(event, 'photo-modal')">
+        <div class="modal glass-card">
+            <div class="modal-header">
+                <h3>📷 사진 올리기</h3>
+                <button class="modal-close" onclick="closePhotoModal()">✕</button>
+            </div>
+            <form id="photo-form" onsubmit="handlePhotoSubmit(event)">
+                <div class="form-group">
+                    <label for="photo-author">작성자</label>
+                    <input type="text" id="photo-author" placeholder="이름을 입력하세요" required maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label for="photo-caption">설명</label>
+                    <input type="text" id="photo-caption" placeholder="사진에 대한 설명" maxlength="200">
+                </div>
+                <div class="form-group">
+                    <label for="photo-file">사진 선택</label>
+                    <div class="file-upload-area" id="photo-file-area">
+                        <input type="file" id="photo-file" accept="image/*" multiple onchange="handlePhotoFilePreview(event)" style="display:none;" required>
+                        <div class="file-upload-placeholder" onclick="document.getElementById('photo-file').click()">
+                            <span class="upload-icon">🖼️</span>
+                            <span>클릭하여 사진 선택</span>
+                            <span class="upload-hint">JPG, PNG, GIF (최대 10장)</span>
+                        </div>
+                        <div id="photo-file-preview" class="image-preview-list"></div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closePhotoModal()">취소</button>
+                    <button type="submit" class="btn-primary">업로드하기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 게시글 상세보기 모달 -->
+    <div id="post-detail-modal" class="modal-overlay" onclick="closeModalOnOverlay(event, 'post-detail-modal')">
+        <div class="modal modal-detail glass-card">
+            <div class="modal-header">
+                <h3 id="detail-title"></h3>
+                <button class="modal-close" onclick="closeDetailModal()">✕</button>
+            </div>
+            <div id="detail-content" class="detail-content"></div>
+            <div id="detail-images" class="detail-images"></div>
+            <div class="detail-meta">
+                <span id="detail-author"></span>
+                <span id="detail-date"></span>
+            </div>
+            <div class="detail-actions">
+                <button id="btn-edit-detail" class="btn-secondary" onclick="editFromDetail()">✏️ 수정</button>
+                <button id="btn-delete-detail" class="btn-danger" onclick="deleteFromDetail()">🗑️ 삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 사진 라이트박스 -->
+    <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+            <button class="lightbox-prev" onclick="prevLightboxImage()" id="lightbox-prev-btn">❮</button>
+            <img id="lightbox-image" src="" alt="사진 확대보기">
+            <button class="lightbox-next" onclick="nextLightboxImage()" id="lightbox-next-btn">❯</button>
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- 삭제 확인 모달 -->
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="modal modal-confirm glass-card">
+            <div class="confirm-icon">⚠️</div>
+            <h3>정말 삭제하시겠습니까?</h3>
+            <p>삭제된 내용은 복구할 수 없습니다.</p>
+            <div class="form-actions">
+                <button class="btn-secondary" onclick="cancelDelete()">취소</button>
+                <button class="btn-danger" onclick="confirmDelete()">삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <footer id="main-footer">
+        <p>© 2026 우리 반 학급 홈페이지 | 💖 함께 만드는 추억</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
